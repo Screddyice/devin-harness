@@ -28,7 +28,8 @@ jobs:
           persist-credentials: false
       - name: Run checks
         run: |
-          git config --global --add safe.directory '*'
+          # System-wide, because the tests replace HOME.
+          git config --system --add safe.directory '*'
           git config --global user.email ci@example.invalid
           git config --global user.name github-actions
           git config --global init.defaultBranch main
