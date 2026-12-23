@@ -18,7 +18,7 @@ python3 "$repo/scripts/apply-devin-config.py" "$cfg" | grep -q updated || fail "
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["devin"]=={"org_id":"x"} and "Stop" in d["hooks"]' "$cfg" \
   || fail "other settings were not kept"
 python3 "$repo/scripts/apply-devin-config.py" "$cfg" | grep -q "already set" || fail "second run changed the file"
-[ "$(stat -f %Lp "$cfg" 2>/dev/null || stat -c %a "$cfg")" = 600 ] || fail "config is not owner-only"
+[ "$(stat -c %a "$cfg" 2>/dev/null || stat -f %Lp "$cfg")" = 600 ] || fail "config is not owner-only"
 python3 "$repo/scripts/apply-devin-config.py" "$tmp/new/config.json" >/dev/null && [ -f "$tmp/new/config.json" ] \
   || fail "missing config was not created"
 printf '[]\n' > "$tmp/list.json"
