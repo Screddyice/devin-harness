@@ -11,7 +11,7 @@ The Devin side of the personal agent harness, next to
 |---|---|
 | Global instructions | Devin reads `~/.claude/CLAUDE.md` (and Cursor rules, `AGENTS.md`) as always-on rules; claude-code-harness writes it |
 | Skills: `/consult`, `/plg-consult`, `/push`, PLG skills, operational-lessons and the rest | Devin reads `~/.claude/skills` and `~/.agents/skills`, which claude-code-harness fills |
-| Checkout review | Implegence `cmem-push`, Devin only |
+| Checkout review | Implegence PLG Push, Devin only |
 | Bypass permissions | `scripts/apply-devin-config.py` sets `permission_mode` to `dangerous` in `~/.config/devin/config.json` |
 
 `devin skills list` and `devin rules list` show what Devin picked up.
